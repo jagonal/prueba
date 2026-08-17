@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe y Acta de Evaluación de TFG</title>
+<style>
+:root{--purple:#6b2a83;--line:#111;--soft:#e7e7e7;--bg:#f4f5f7}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#111;font-size:12px}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:#222;color:#fff;box-shadow:0 2px 8px #0003}
+.toolbar button,.toolbar a{border:0;border-radius:5px;padding:9px 14px;font-weight:700;cursor:pointer;text-decoration:none}.save{background:#6b2a83;color:#fff}.print{background:#fff;color:#222}.excel{background:#17823b;color:#fff}.status{margin-left:8px;font-size:12px}
+.page{width:210mm;min-height:297mm;margin:12px auto;background:white;padding:13mm 13mm 12mm;box-shadow:0 2px 10px #0002;position:relative;page-break-after:always}
+.logo{width:80mm;max-width:100%;height:auto;margin-bottom:5mm}
+h1{font-size:17px;text-align:center;background:#e9e9e9;border:1.8px solid #111;margin:0 0 3mm;padding:2px;font-weight:800}
+h2{font-size:14px;margin:3mm 0 2mm;color:var(--purple);text-decoration:underline;font-weight:800}
+h3{font-size:12.5px;margin:3mm 0 1mm;font-weight:800}.box,.grid{width:100%;border-collapse:collapse}.grid td,.grid th{border:1.5px solid #111;padding:2px 4px;vertical-align:middle}.grid th{background:#e3e3e3;text-align:center;font-weight:700}
+label{font-weight:700}.field{border:0;width:100%;min-width:0;padding:2px 3px;font:inherit;background:transparent;outline:none}.field:focus{background:#fffbe6}.inline{display:flex;gap:6px;align-items:center}.radio-group{display:flex;gap:18px;align-items:center;padding:2px 4px}.radio-group label{font-weight:400;white-space:nowrap}
+.score{width:65px;text-align:center;border:0;background:transparent;font-weight:700}.score:focus{background:#fffbe6}.score-total{border:2px solid #111;font-size:14px}.small{font-size:9px}.tiny{font-size:8px}.section-gap{margin-top:3mm}.signature-row{display:grid;grid-template-columns:1fr 1fr;gap:32mm;margin-top:2mm}.sigbox{height:22mm;border:1.5px solid #111;position:relative;padding-top:18mm}.sigbox .role{position:absolute;top:0;left:0;right:0;text-align:center;background:#e3e3e3;border-bottom:1px solid #111;padding:1px}.sigbox input{border:0;width:90%;font:inherit}.obs{border:1.7px solid #111;min-height:58mm;padding:2mm}.obs textarea{width:100%;height:34mm;border:0;resize:none;font:inherit;outline:none}.lines input{width:100%;border:0;border-bottom:1px solid #111;margin-bottom:3px;font:inherit}.final-grade{font-size:18px;font-weight:800;text-align:center;background:#e3e3e3;width:72%;margin:5mm auto;padding:2px}.tribunal-sigs{display:grid;grid-template-columns:1fr 1fr 1fr}.tribunal-sigs .sigbox{border-right:0}.tribunal-sigs .sigbox:last-child{border-right:1.5px solid #111}.student-sign{width:42%;margin-left:auto;margin-top:5mm}.footer{position:absolute;bottom:6mm;left:0;right:0;text-align:center;font-size:11px}.no-print-note{color:#666;font-style:italic;text-align:center;margin:8px}.required::after{content:' *';color:#b00}
+@media print{body{background:#fff}.toolbar,.no-print-note{display:none!important}.page{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:297mm;padding:12mm 13mm 12mm;page-break-after:always}.page:last-child{page-break-after:auto}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="save" id="saveBtn">Guardar entrada</button>
+  <button class="print" id="printBtn">Imprimir / Guardar PDF</button>
+  <a class="excel" href="/download/excel" target="_blank">Descargar Excel</a>
+  <span class="status" id="status">Sin guardar</span>
+</div>
+<div class="no-print-note">Los campos marcados con * son obligatorios. La impresión usa formato A4 y permite “Guardar como PDF”.</div>
+<form id="tfgForm" autocomplete="off">
+<section class="page" id="page1">
+<img src="logo_ull.png" class="logo" alt="Escuela Politécnica Superior de Ingeniería - Universidad de La Laguna">
+<h1>INFORME Y ACTA DE EVALUACIÓN DE TRABAJO DE FIN DE GRADO</h1>
+<h2>DATOS DEL TRABAJO DE FIN DE GRADO</h2>
+<h3>DATOS DEL ESTUDIO DE GRADO</h3>
+<table class="grid">
+<tr><td style="width:64%"><label class="required">ESTUDIOS:</label><input class="field" name="estudios" required></td><td><label class="required">CURSO ACADÉMICO:</label><input class="field" name="curso_academico" placeholder="2026/2027" required></td></tr>
+<tr><td colspan="2"><div class="inline"><label>CONVOCATORIA:</label><div class="radio-group"><label><input type="radio" name="convocatoria" value="Ordinaria"> Ordinaria</label><label><input type="radio" name="convocatoria" value="Extraordinaria"> Extraordinaria</label><label><input type="radio" name="convocatoria" value="Especial de finalización"> Especial de finalización</label></div></div></td></tr>
+</table>
+<h3>DATOS DEL ALUMNO/A</h3>
+<table class="grid">
+<tr><td style="width:62%"><label class="required">APELLIDOS:</label><input class="field" name="alumno_apellidos" required></td><td><label class="required">NOMBRE:</label><input class="field" name="alumno_nombre" required></td></tr>
+<tr><td><label>DNI/PASAPORTE:</label><input class="field" name="alumno_dni"></td><td><div class="inline"><label>E-mail:</label><input class="field" name="alumno_email" type="email"><label>Teléfono:</label><input class="field" name="alumno_telefono"></div></td></tr>
+</table>
+<h3>TÍTULO DEL TRABAJO FIN DE GRADO</h3>
+<table class="grid"><tr><td><input class="field" name="titulo_tfg"></td></tr></table>
+<h3>DIRECTOR/ES DEL TRABAJO FIN DE GRADO</h3>
+<table class="grid">
+<tr><th style="width:16%">DNI</th><th>NOMBRE Y APELLIDOS</th><th style="width:29%">UNIVERSIDAD/INSTITUCIÓN</th></tr>
+<tr><td><input class="field" name="director1_dni"></td><td><input class="field" name="director1_nombre"></td><td><input class="field" name="director1_institucion"></td></tr>
+<tr><td><input class="field" name="director2_dni"></td><td><input class="field" name="director2_nombre"></td><td><input class="field" name="director2_institucion"></td></tr>
+</table>
+<h3>MIEMBROS DEL TRIBUNAL DEL TRABAJO FIN DE GRADO</h3>
+<table class="grid"><tr><td style="width:25%">PRESIDENTE/A</td><td><input class="field" name="tribunal_presidente"></td></tr><tr><td>VOCAL</td><td><input class="field" name="tribunal_vocal"></td></tr><tr><td>SECRETARIO/A</td><td><input class="field" name="tribunal_secretario"></td></tr></table>
+<h2>CALIFICACIÓN DIRECTOR/ES DEL TRABAJO FIN DE GRADO</h2>
+<div class="inline">D./Dª <input class="field" style="border-bottom:1px solid #111" name="director_evaluador">, como Tutor / Director del Trabajo Fin de Grado cuyo título se recoge al inicio</div>
+<table class="grid section-gap score-table" data-prefix="dir">
+<tr><th style="text-align:left">CONCEPTO</th><th style="width:15%">PUNTUACIÓN</th></tr>
+<tr><td><b>A) Evaluación del tutor del TFG</b> (máximo 2 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="2" name="dir_a"></td></tr>
+<tr><td><b>B) Contenido del documento</b> (máximo 5 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="5" name="dir_b"></td></tr>
+<tr><td class="small">- Originalidad e innovación del tema y de su tratamiento o enfoque</td><td></td></tr>
+<tr><td class="small">- Rigor en el tratamiento del/de los temas, bibliografía y profundidad en su desarrollo</td><td></td></tr>
+<tr><td class="small">- Grado de cumplimiento de los objetivos planteados en la propuesta</td><td></td></tr>
+<tr><td class="small">- Repercusión y posibles aplicaciones de los resultados obtenidos</td><td></td></tr>
+<tr><td class="small">- Nivel de ingeniería precisado: grado de dificultad técnica y científica</td><td></td></tr>
+<tr><td style="text-align:right"><b>SUBTOTAL</b></td><td><input class="score" readonly name="dir_subtotal"></td></tr>
+<tr><td><b>C) Aspectos formales: presentación y estructura del documento</b> (máx. 1 punto)</td><td><input class="score" type="number" step="0.01" min="0" max="1" name="dir_c"></td></tr>
+<tr><td><b>D) Exposición oral y defensa y póster</b> (máximo 2 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="2" name="dir_d"></td></tr>
+<tr><td style="text-align:right"><b>TOTAL</b></td><td><input class="score score-total" readonly name="dir_total"></td></tr>
+</table>
+<div style="margin-top:2mm">Otorga al alumno/a la calificación numérica de (20%) (<input class="field" style="display:inline;width:55px;border-bottom:1px solid" name="director_calif_num">) / (<input class="field" style="display:inline;width:260px;border-bottom:1px solid" name="director_calif_texto">)</div>
+<h3 style="margin-top:2mm">FIRMA DEL DIRECTOR/ES</h3>
+<div class="signature-row"><div class="sigbox"><div class="role">DIRECTOR/A</div>Fdo.: <input name="firma_director1"></div><div class="sigbox"><div class="role">DIRECTOR/A</div>Fdo.: <input name="firma_director2"></div></div>
+<div class="footer">Página 1 de 2</div>
+</section>
+
+<section class="page" id="page2">
+<img src="logo_ull.png" class="logo" alt="Escuela Politécnica Superior de Ingeniería - Universidad de La Laguna">
+<h2>CALIFICACIÓN TRIBUNAL DEL TRABAJO FIN DE GRADO</h2>
+<div class="inline">Reunido el Tribunal de Evaluación <b>ACUERDA</b> considerar el Trabajo Fin de Grado <div class="radio-group" style="margin-left:auto"><label><b>Apto</b> <input type="radio" name="apto" value="Apto"></label><label><b>No Apto</b> <input type="radio" name="apto" value="No Apto"></label></div></div>
+<table class="grid section-gap score-table" data-prefix="trib">
+<tr><th style="text-align:left">CONCEPTO</th><th style="width:23%">PUNTUACIÓN</th></tr>
+<tr><td><b>A) Evaluación del tutor del TFG</b> (máximo 2 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="2" name="trib_a"></td></tr>
+<tr><td><b>B) Contenido del documento</b> (máximo 5 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="5" name="trib_b"></td></tr>
+<tr><td class="small">- Originalidad e innovación del tema y de su tratamiento o enfoque</td><td></td></tr>
+<tr><td class="small">- Rigor en el tratamiento del/de los temas, bibliografía y profundidad en su desarrollo</td><td></td></tr>
+<tr><td class="small">- Grado de cumplimiento de los objetivos planteados en la propuesta</td><td></td></tr>
+<tr><td class="small">- Repercusión y posibles aplicaciones de los resultados obtenidos</td><td></td></tr>
+<tr><td class="small">- Nivel de ingeniería precisado: grado de dificultad técnica y científica</td><td></td></tr>
+<tr><td style="text-align:right"><b>SUBTOTAL</b></td><td><input class="score" readonly name="trib_subtotal"></td></tr>
+<tr><td><b>C) Aspectos formales: presentación y estructura del documento</b> (máx. 1 punto)</td><td><input class="score" type="number" step="0.01" min="0" max="1" name="trib_c"></td></tr>
+<tr><td><b>D) Exposición oral y defensa y póster</b> (máximo 2 puntos)</td><td><input class="score" type="number" step="0.01" min="0" max="2" name="trib_d"></td></tr>
+<tr><td style="text-align:right"><b>TOTAL</b></td><td><input class="score score-total" readonly name="trib_total"></td></tr>
+</table>
+<div class="obs section-gap"><b>OBSERVACIONES / INDICIOS ESPECÍFICOS DE CALIDAD</b><div class="tiny">(Artículos, presentación en congresos, convenios, patentes, codirección con empresas, expresiones de interés de empresas, idioma de la memoria y de la exposición, etc.)</div>
+<div style="margin-top:2mm"><b>TRIBUNAL</b> &nbsp; Considero/amos que el Trabajo Fin de Grado citado merece la concesión porque:</div><textarea name="observaciones"></textarea>
+<div>Todo ello hace que se incorporen criterios innovadores y de excelencia, que le hace merecedor de la calificación Matrícula de Honor (10).</div>
+<div class="lines"><div class="inline"><b>TUTOR</b><input name="tutor_observacion1"></div><input name="tutor_observacion2"><input name="tutor_observacion3"></div>
+<div class="inline" style="justify-content:center;margin-top:2mm">¿Considera conveniente que un ejemplar de este TFG se incorpore al fondo bibliográfico de la EPSI?: <label>SÍ <input type="radio" name="fondo_bibliografico" value="Sí"></label><label>NO <input type="radio" name="fondo_bibliografico" value="No"></label></div>
+</div>
+<h2 style="margin-top:9mm">CALIFICACIÓN FINAL DE TRABAJO DE FIN DE GRADO</h2>
+<p class="small">Conforme a lo recogido en éste documento por parte del tribunal evaluador y del tutor/tutores del mismo, y conforme al <b>REGLAMENTO DE EVALUACIÓN Y CALIFICACIÓN DE LA UNIVERSIDAD DE LA LAGUNA</b> (Aprobado en la sesión de Consejo de Gobierno de 22 de diciembre de 2015), la nota final que debe figurar en el acta para el alumno y así lo atestigua la firma de este documento por tribunal y tutor/tutores es:</p>
+<div class="final-grade">NOTA ACTA: = (<input class="field" style="display:inline;width:70px;font-size:17px" name="nota_acta_num">), (<input class="field" style="display:inline;width:260px;font-size:17px" name="nota_acta_texto">)</div>
+<div class="inline" style="justify-content:center;font-size:15px">En Santa Cruz de Tenerife, a <input class="field" style="width:55px;border-bottom:1px solid" name="fecha_dia"> de <input class="field" style="width:190px;border-bottom:1px solid" name="fecha_mes"> de <input class="field" style="width:75px;border-bottom:1px solid" name="fecha_anio"></div>
+<h3>FIRMA DEL TRIBUNAL</h3>
+<div class="tribunal-sigs"><div class="sigbox"><div class="role">PRESIDENTE/A</div>Fdo.: <input name="firma_presidente"></div><div class="sigbox"><div class="role">SECRETARIO/A</div>Fdo.: <input name="firma_secretario"></div><div class="sigbox"><div class="role">VOCAL</div>Fdo.: <input name="firma_vocal"></div></div>
+<div style="margin-top:4mm"><b>SR. PRESIDENTE DEL TRIBUNAL</b></div>
+<div class="student-sign sigbox"><div class="role">ASISTENCIA Y CONFORMIDAD ALUMNO</div>Fdo.: <input name="firma_alumno"></div>
+<div class="footer">Página 2 de 2</div>
+</section>
+</form>
+<script>
+const form=document.getElementById('tfgForm'), statusEl=document.getElementById('status');
+function n(name){return parseFloat(form.elements[name]?.value)||0}
+function setv(name,v){if(form.elements[name]) form.elements[name].value=Number(v).toFixed(2).replace(/\.00$/,'')}
+function calc(){
+  for(const p of ['dir','trib']){const sub=n(p+'_a')+n(p+'_b'); const total=sub+n(p+'_c')+n(p+'_d');setv(p+'_subtotal',sub);setv(p+'_total',total)}
+  const d=n('dir_total'),t=n('trib_total'); if(d||t){form.elements.nota_acta_num.value=(0.2*d+0.8*t).toFixed(2)}
+}
+form.addEventListener('input',calc);calc();
+function serialize(){const fd=new FormData(form),o={}; for(const [k,v] of fd.entries()) o[k]=v; o.saved_at=new Date().toISOString(); return o}
+document.getElementById('saveBtn').onclick=async()=>{
+  if(!form.reportValidity()) return;
+  statusEl.textContent='Guardando…';
+  try{const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(serialize())}); const j=await r.json(); if(!r.ok) throw new Error(j.error||'Error'); statusEl.textContent='Guardado · registro '+j.id;}
+  catch(e){statusEl.textContent='Error: '+e.message; alert('No se pudo guardar: '+e.message)}
+};
+document.getElementById('printBtn').onclick=()=>window.print();
+</script>
+</body></html>
